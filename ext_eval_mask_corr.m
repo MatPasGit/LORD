@@ -1,4 +1,4 @@
-function [mask_update] = ext_eval_mask_corr(model,m_x,acf,ctrl,old_mask,fig_h)
+function [mask_update] = ext_eval_mask_corr(model,m_x,acf,ctrl)
    
    [~, SIDE_BAND_SHIFT] = get_subband_val(acf,0);
    L_BOUND = 1;

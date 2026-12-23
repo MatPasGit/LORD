@@ -9,7 +9,6 @@ function [new_acf,pts_x,pts_y,t] = var_mask_expl(mask_core,ctrl)
    Masks = zeros(ctrl.N_explr,1920);
    new_acf = zeros(ctrl.N_explr,256);
    for n=1:ctrl.N_explr
-      % disp(n);
       Masks(n,L:R) = mask_range(interp1(pts_x,pts_y(n,:),L:R,'spline'));
       set_slm(Masks(n,:), BASE_URL);
       pause(0.8);
