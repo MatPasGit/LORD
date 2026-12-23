@@ -1,5 +1,6 @@
 function [val, ind] = get_subband_val(acf, out_if_not_exists)
 
+acf = acf(end,:);   % repeated runs: one row per attempt, use only the latest
 acf_cut = smooth(acf(90:end-90));
 maxes = sortrows([acf_cut(islocalmax(acf_cut)),find(islocalmax(acf_cut))]);
 if size(maxes,1) >= 3

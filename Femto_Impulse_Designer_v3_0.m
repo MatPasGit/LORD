@@ -5,6 +5,7 @@
 mask_init = mask_designer('Mask_from_txt_file');
 %mask_init = mask_designer('flat');
 FILE = 't_FID_distorted_';
+CHECKPOINT = [FILE,'checkpoint_',char(datetime('now','Format','yyyyMMdd_HHmmss')),'.mat']; % saved every epoch
 ctrl.N_epochs = 100;                     % Number of learning epochs
 ctrl.N_explr = 10;                       % Number of exploration variations 
 ctrl.init_lrn_rate = 5;                 % Initial mask learning rate
@@ -46,9 +47,12 @@ while (k <= ctrl.N_epochs && ctrl.lrn_rate>0.1)
    masks{k+1} = masks{k} + ctrl.lrn_rate * mask_crctn;
    
    k = k + 1;
+   save(CHECKPOINT,"mask_init","ctrl","epoch_acfs","var_acfs","var_y","models","masks","k");
 end
 
-save(FILE,"mask_init","ctrl","epoch_acfs","var_acfs","models","masks");
+save(FILE,"mask_init","ctrl","epoch_acfs","var_acfs","var_y","models","masks");
+delete(CHECKPOINT);                      % same data is now in FILE
 savefig(fig_hdl1, FILE);
 savefig(fig_hdl2, [FILE,'_params']);
 disp(['Final learning rate: ', num2str(ctrl.lrn_rate)]);
+set_slm(mask_range(masks{k-1}), server_url()); % leave the last accepted (best) mask on the SLM

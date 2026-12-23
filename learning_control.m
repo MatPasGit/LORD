@@ -7,7 +7,7 @@ function [epoch_acfs,ctrl,k,metrics] = learning_control(masks,models,k,ctrl,est_
     persistent ctrl_prst;
     
     LEARN_INTENS_UPDATE = 0.2;
-    BASE_URL = "http://1.1.1.1:8000";
+    BASE_URL = server_url();
     
     if k==1
         epoch_acfs_prst = cell(ctrl.N_epochs,1);
